@@ -99,7 +99,6 @@ git log --oneline --date=short --pretty=format:"%h %ad %s"
 
 ```
 
-├── README.md
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
