@@ -21,7 +21,7 @@
 
 | Hạng mục | Đường dẫn | Ghi chú |
 |---|---|---|
-| Repository | https://github.com/BienKieu1411/it4409-ex-rbac | Public |
+| Repository | https://github.com/BienKieu1411/it4409-rbac | Public |
 | Commit được chấm | ⟦hash đầy đủ của commit cuối trước hạn (`git rev-parse HEAD`)⟧ | Commit cuối trước hạn |
 | Frontend (online) | https://bienkieu.id.vn/frontend/ | GitHub Pages |
 | Backend – Base URL | https://it4409-rbac-api.onrender.com/api/v1 | `/health` kiểm tra sống |
