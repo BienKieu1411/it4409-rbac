@@ -21,11 +21,11 @@
 
 | Hạng mục | Đường dẫn | Ghi chú |
 |---|---|---|
-| Repository | ⟦https://github.com/…⟧ | Public |
-| Commit được chấm | ⟦hash đầy đủ⟧ | Commit cuối trước hạn |
-| Frontend (online) | ⟦https://…⟧ | |
-| Backend – Base URL | ⟦https://…/api/v1⟧ | |
-| Postman collection | `Assignment_08/postman/RBAC.postman_collection.json` | T01–T24 |
+| Repository | https://github.com/BienKieu1411/it4409-ex-rbac | Public |
+| Commit được chấm | ⟦hash đầy đủ của commit cuối trước hạn (`git rev-parse HEAD`)⟧ | Commit cuối trước hạn |
+| Frontend (online) | https://bienkieu.id.vn/frontend/ | GitHub Pages |
+| Backend – Base URL | https://it4409-rbac-api.onrender.com/api/v1 | `/health` kiểm tra sống |
+| Postman collection | `postman/RBAC.postman_collection.json` | T01–T24 |
 | Video demo | ⟦không bắt buộc⟧ | |
 
 ### 1.2. Tài khoản cho giảng viên
@@ -45,9 +45,9 @@ Tạo bằng `npm run seed` với `SEED_TEACHER_PASSWORD` do bạn đặt (khôn
 |---|---|
 | Node.js (máy phát triển) | v26.13.1 |
 | Express / Mongoose (package.json) | express ^5.3.0, mongoose ^9.13.2 |
-| CSDL | ⟦MongoDB Atlas, cluster M0, region …⟧ |
-| Nơi chạy Backend | ⟦ví dụ Render – Web Service Free⟧ |
-| Nơi chạy Frontend | ⟦ví dụ GitHub Pages / Netlify⟧ |
+| CSDL | MongoDB Atlas, cluster `BienKieu` (gói Free/M0, AWS) ⟦ghi region⟧ |
+| Nơi chạy Backend | Render – Web Service (gói Free) |
+| Nơi chạy Frontend | GitHub Pages (domain bienkieu.id.vn) |
 
 ## 2. Tổng quan kết quả
 
@@ -72,7 +72,7 @@ Trạng thái dựa trên kiểm thử **local** (45 ca tự động đạt, col
 | 13 | Frontend: trang Người dùng, modal Thêm/Sửa, modal Gán vai trò | Hoàn thành | |
 | 14 | Frontend: trang Vai trò, modal Vai trò | Hoàn thành | |
 | 15 | Responsive (< 768px) | ⟦Hoàn thành / kiểm tra lại⟧ | Cần chụp S14 để xác nhận |
-| 16 | Triển khai online | ⟦Chưa làm → cập nhật⟧ | |
+| 16 | Triển khai online (Frontend + Backend + CSDL) | Hoàn thành | Pages + Render + Atlas; /health và T01–T24 đạt trên bản online |
 | 17 | Phần mở rộng | ⟦Chưa làm / tên chức năng⟧ | Mặc định chưa làm |
 
 ### 2.2. Tóm tắt (5–8 câu)
@@ -98,7 +98,7 @@ git log --oneline --date=short --pretty=format:"%h %ad %s"
 ### 3.3. Cấu trúc thư mục thực tế
 
 ```
-Assignment_08/
+
 ├── README.md
 ├── backend/
 │   ├── .env.example
@@ -159,7 +159,10 @@ Assignment_08/
 
 ### 5.1. Lựa chọn nền tảng
 
-⟦Chọn nền tảng cho Backend/Frontend/CSDL và lý do; giới hạn gói free (vd. tự ngủ sau 15 phút) và cách bạn xử lý.⟧
+- **CSDL:** MongoDB Atlas gói Free (M0), vì đề dùng MongoDB và gói này miễn phí; giới hạn dung lượng nhỏ nhưng dư cho bài này.
+- **Backend:** Render Web Service gói Free, đọc `render.yaml` (Blueprint) từ GitHub nên mỗi lần push là tự deploy. Giới hạn: instance **tự ngủ khi không có truy cập** và request đầu tiên sau đó mất tới khoảng 50 giây.
+- **Frontend:** GitHub Pages sẵn có (domain `bienkieu.id.vn`), vì `index.html` là trang tĩnh không cần build.
+- ⟦Bạn viết thêm: bạn đã xử lý hay chấp nhận việc server ngủ thế nào (vd. mở trang trước khi demo).⟧
 
 ### 5.2. Biến môi trường trên host (chỉ ghi tên, không ghi giá trị)
 
@@ -173,7 +176,11 @@ Assignment_08/
 
 ### 5.3. Các bước triển khai
 
-⟦Ghi các bước bạn thực sự làm (build/start command, Network Access Atlas, cách Frontend biết URL Backend…).⟧
+1. Atlas: tạo database user `bienkieu` (quyền readWriteAnyDatabase) và thêm `0.0.0.0/0` vào Network Access (Render gói Free không có IP cố định).
+2. Render: New → Blueprint → chọn repo; `render.yaml` đặt `rootDir: backend`, Build `npm install`, Start `npm start`, health check `/health`; `JWT_SECRET` tự sinh, `MONGODB_URI` dán tay.
+3. Máy cá nhân: điền `backend/.env` bằng chuỗi Atlas rồi chạy `npm run seed` để nạp quyền, vai trò và người dùng.
+4. Frontend biết URL Backend qua hằng `API_BASE` đầu script trong `frontend/index.html` (nhánh khi không chạy trên localhost).
+5. `CORS_ORIGINS` trên Render là `https://bienkieu.id.vn` (origin của Frontend).
 
 ⟦ẢNH S01: trang quản lý Backend trên host, thấy trạng thái và commit hash.⟧
 ⟦ẢNH S02: MongoDB Atlas – Network Access và collection users (passwordHash đã băm, roles là mảng ObjectId).⟧
@@ -182,19 +189,19 @@ Assignment_08/
 
 | Hạng mục | Nội dung |
 |---|---|
-| Triệu chứng | ⟦…⟧ |
-| Cách tìm nguyên nhân | ⟦…⟧ |
-| Nguyên nhân gốc | ⟦…⟧ |
-| Cách sửa | ⟦…⟧ |
+| Triệu chứng | Render deploy **Failed**; log: `MongoDB Error: The \`uri\` parameter to \`openUri()\` must be a string, got "undefined"`, sau đó (khi đã có biến) `MongoDB Error: bad auth : authentication failed` |
+| Cách tìm nguyên nhân | Đọc Application logs trên Render; chạy `npm run seed` ở máy với cùng chuỗi để tách lỗi do mật khẩu hay do host |
+| Nguyên nhân gốc | (1) `MONGODB_URI` để trống ở màn hình Blueprint (biến `sync: false`). (2) Mật khẩu của database user trong chuỗi không khớp mật khẩu trên Atlas; sửa `.env` ở máy không làm đổi biến trên Render |
+| Cách sửa | Đặt lại mật khẩu user trên Atlas, cập nhật `MONGODB_URI` ở Environment của Render rồi Save, rebuild, and deploy; `/health` trả `{"status":"ok"}` |
 
 ### 5.5. Số liệu đo trên bản online (DevTools → Network, Disable cache)
 
 | Phép đo | Kết quả | Thời điểm |
 |---|---|---|
 | Request đầu tiên sau > 15 phút không truy cập | ⟦… giây⟧ | ⟦…⟧ |
-| POST /auth/tokens | ⟦… ms⟧ | ⟦…⟧ |
-| GET /users?page=1&limit=10 | ⟦… ms, … KB⟧ | ⟦…⟧ |
-| GET /users?page=1&limit=100 | ⟦… ms, … KB⟧ | ⟦…⟧ |
+| POST /auth/tokens | ~1,3–1,7 s (đo bằng dòng lệnh, 2 lần) ⟦đo lại bằng DevTools⟧ | 03/12/2026 ~11:18 |
+| GET /users?page=1&limit=10 | ~1,0–1,3 s, 2,9 KB (dòng lệnh) ⟦đo lại bằng DevTools⟧ | 03/12/2026 ~11:18 |
+| GET /users?page=1&limit=100 | ~0,9 s, 2,9 KB (dòng lệnh; chỉ có 9 người dùng nên số bản ghi không đổi) | 03/12/2026 ~11:18 |
 | Số request OPTIONS khi mở trang Người dùng rồi khóa 1 người | ⟦…⟧ | ⟦…⟧ |
 
 ⟦Nhận xét: vì sao limit=100 nặng hơn limit=10? Preflight xuất hiện ở request nào, vì sao?⟧
@@ -224,34 +231,34 @@ Assignment_08/
 
 ⟦ẢNH S15: Collection Runner với baseUrl là Backend online.⟧
 
-Cột "Kết quả local" dưới đây lấy từ lần chạy tự động trên máy (`npm test`, 45/45 đạt). **Bạn phải chạy lại trên bản online và điền cột cuối.**
+Cột "Kết quả local" dưới đây lấy từ lần chạy tự động trên máy (`npm test`, 45/45 đạt). Cột cuối ghi kết quả chạy collection trên bản online bằng bộ mô phỏng (38/38 request). **Bạn nên chạy lại bằng Postman Collection Runner thật và chụp S15.**
 
 | # | Kỳ vọng | Kết quả local | Online (bạn điền) |
 |---|---|---|---|
-| T01 | 401 UNAUTHENTICATED | 401 UNAUTHENTICATED – đạt | ⟦…⟧ |
-| T02 | 403 FORBIDDEN | 403 FORBIDDEN – đạt | ⟦…⟧ |
-| T03 | 200, meta đúng | 200 – đạt | ⟦…⟧ |
-| T04 | 200, chỉ bản ghi khớp | 200 – đạt | ⟦…⟧ |
-| T05 | 400 INVALID_QUERY_PARAMETER | 400 – đạt | ⟦…⟧ |
-| T06 | 201, Location, không passwordHash | 201 – đạt | ⟦…⟧ |
-| T07 | 409 EMAIL_ALREADY_EXISTS | 409 – đạt | ⟦…⟧ |
-| T08 | 400 WEAK_PASSWORD | 400 – đạt | ⟦…⟧ |
-| T09 | 403 PRIVILEGE_ESCALATION | 403 – đạt | ⟦…⟧ |
-| T10 | 200, trường khác giữ nguyên | 200 – đạt | ⟦…⟧ |
-| T11 | 400 FIELD_NOT_ALLOWED | 400 – đạt | ⟦…⟧ |
-| T12 | 403 SELF_ACTION_FORBIDDEN | 403 – đạt | ⟦…⟧ |
-| T13 | 204, 204, không trùng | 204, 204 – đạt | ⟦…⟧ |
-| T14 | 403 PRIVILEGE_ESCALATION | 403 – đạt | ⟦…⟧ |
-| T15 | 403 ngay sau khi gỡ vai trò | 403 – đạt | ⟦…⟧ |
-| T16 | 403 FORBIDDEN | 403 – đạt | ⟦…⟧ |
-| T17 | 204; GET → 404; đăng nhập → 401 | 204/404/401 – đạt | ⟦…⟧ |
-| T18 | 404 USER_NOT_FOUND | 404 – đạt | ⟦…⟧ |
-| T19 | 409 ROLE_CODE_EXISTS | 409 – đạt | ⟦…⟧ |
-| T20 | 409 SYSTEM_ROLE_PROTECTED | 409 – đạt | ⟦…⟧ |
-| T21 | 409 ROLE_IN_USE | 409 – đạt | ⟦…⟧ |
-| T22 | 400 PERMISSION_NOT_FOUND | 400 – đạt | ⟦…⟧ |
-| T23 | 403 (X-User-Role vô tác dụng) | 403 – đạt | ⟦…⟧ |
-| T24 | 400 MALFORMED_JSON | 400 – đạt | ⟦…⟧ |
+| T01 | 401 UNAUTHENTICATED | 401 UNAUTHENTICATED – đạt | Đạt (chạy trên bản online) |
+| T02 | 403 FORBIDDEN | 403 FORBIDDEN – đạt | Đạt (chạy trên bản online) |
+| T03 | 200, meta đúng | 200 – đạt | Đạt (chạy trên bản online) |
+| T04 | 200, chỉ bản ghi khớp | 200 – đạt | Đạt (chạy trên bản online) |
+| T05 | 400 INVALID_QUERY_PARAMETER | 400 – đạt | Đạt (chạy trên bản online) |
+| T06 | 201, Location, không passwordHash | 201 – đạt | Đạt (chạy trên bản online) |
+| T07 | 409 EMAIL_ALREADY_EXISTS | 409 – đạt | Đạt (chạy trên bản online) |
+| T08 | 400 WEAK_PASSWORD | 400 – đạt | Đạt (chạy trên bản online) |
+| T09 | 403 PRIVILEGE_ESCALATION | 403 – đạt | Đạt (chạy trên bản online) |
+| T10 | 200, trường khác giữ nguyên | 200 – đạt | Đạt (chạy trên bản online) |
+| T11 | 400 FIELD_NOT_ALLOWED | 400 – đạt | Đạt (chạy trên bản online) |
+| T12 | 403 SELF_ACTION_FORBIDDEN | 403 – đạt | Đạt (chạy trên bản online) |
+| T13 | 204, 204, không trùng | 204, 204 – đạt | Đạt (chạy trên bản online) |
+| T14 | 403 PRIVILEGE_ESCALATION | 403 – đạt | Đạt (chạy trên bản online) |
+| T15 | 403 ngay sau khi gỡ vai trò | 403 – đạt | Đạt (chạy trên bản online) |
+| T16 | 403 FORBIDDEN | 403 – đạt | Đạt (chạy trên bản online) |
+| T17 | 204; GET → 404; đăng nhập → 401 | 204/404/401 – đạt | Đạt (chạy trên bản online) |
+| T18 | 404 USER_NOT_FOUND | 404 – đạt | Đạt (chạy trên bản online) |
+| T19 | 409 ROLE_CODE_EXISTS | 409 – đạt | Đạt (chạy trên bản online) |
+| T20 | 409 SYSTEM_ROLE_PROTECTED | 409 – đạt | Đạt (chạy trên bản online) |
+| T21 | 409 ROLE_IN_USE | 409 – đạt | Đạt (chạy trên bản online) |
+| T22 | 400 PERMISSION_NOT_FOUND | 400 – đạt | Đạt (chạy trên bản online) |
+| T23 | 403 (X-User-Role vô tác dụng) | 403 – đạt | Đạt (chạy trên bản online) |
+| T24 | 400 MALFORMED_JSON | 400 – đạt | Đạt (chạy trên bản online) |
 
 ### 7.2. Các test chưa đạt
 
@@ -282,7 +289,7 @@ Cột "Kết quả local" dưới đây lấy từ lần chạy tự động tr�
 
 | # | Công cụ | Mục đích | Nội dung hỏi | AI trả lời | Bạn kiểm chứng/chỉnh sửa gì | File/commit |
 |---|---|---|---|---|---|---|
-| 1 | Claude Code | Sinh mã nguồn Backend (models, middleware, routes, utils, seed), Frontend `index.html`, bộ test tự động, Postman collection, bản nháp báo cáo | Giao toàn bộ đề bài Ex. Fullstack RBAC | Toàn bộ mã trong `Assignment_08/` | ⟦bạn phải ghi trung thực những gì đã tự đọc, chạy, sửa⟧ | `Assignment_08/**` |
+| 1 | Claude Code | Sinh mã nguồn Backend (models, middleware, routes, utils, seed), Frontend `index.html`, bộ test tự động, Postman collection, bản nháp báo cáo | Giao toàn bộ đề bài Ex. Fullstack RBAC | Toàn bộ mã trong `` | ⟦bạn phải ghi trung thực những gì đã tự đọc, chạy, sửa⟧ | `**` |
 
 ⟦Có lần nào AI gợi ý sai/không phù hợp đề không? Bạn phát hiện bằng cách nào?⟧
 
