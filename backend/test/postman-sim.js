@@ -3,6 +3,9 @@
 const fs = require("fs");
 const col = JSON.parse(fs.readFileSync(__dirname + "/../../postman/RBAC.postman_collection.json", "utf8"));
 const vars = Object.fromEntries(col.variable.map((v) => [v.key, v.value]));
+// Chạy với bản online: BASE_URL=https://.../api/v1 TEACHER_PASSWORD=... node test/postman-sim.js
+if (process.env.BASE_URL) vars.baseUrl = process.env.BASE_URL;
+vars.teacherPassword = process.env.TEACHER_PASSWORD || process.env.SEED_TEACHER_PASSWORD || vars.teacherPassword;
 const sub = (s) => String(s).replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? "");
 
 // expect() tối giản, đủ cho các script trong collection (cú pháp giống chai của Postman)
