@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="bold">Sơ đồ triển khai – Ex. Fullstack RBAC (IT4409)</text>
+
+  <!-- Trình duyệt -->
+  <rect x="30" y="200" width="230" height="130" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="145" y="245" text-anchor="middle" font-size="20" font-weight="bold">Trình duyệt</text>
+  <text x="145" y="275" text-anchor="middle" font-size="16">React + Axios</text>
+  <text x="145" y="303" text-anchor="middle" font-size="14">token: sessionStorage</text>
+
+  <!-- Frontend -->
+  <rect x="470" y="70" width="330" height="110" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="635" y="105" text-anchor="middle" font-size="19" font-weight="bold">Frontend – GitHub Pages</text>
+  <text x="635" y="133" text-anchor="middle" font-size="15">https://bienkieu.id.vn</text>
+  <text x="635" y="156" text-anchor="middle" font-size="15">/Assignment_08/frontend/ (index.html)</text>
+
+  <!-- Backend -->
+  <rect x="470" y="350" width="330" height="120" rx="12" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+  <text x="635" y="385" text-anchor="middle" font-size="19" font-weight="bold">Backend – Render (Node/Express)</text>
+  <text x="635" y="414" text-anchor="middle" font-size="14">https://it4409-rbac-api.onrender.com</text>
+  <text x="635" y="438" text-anchor="middle" font-size="14">/api/v1 · CORS_ORIGINS = origin Frontend</text>
+
+  <!-- Atlas -->
+  <rect x="940" y="350" width="230" height="120" rx="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="1055" y="385" text-anchor="middle" font-size="19" font-weight="bold">MongoDB Atlas (M0)</text>
+  <text x="1055" y="414" text-anchor="middle" font-size="14">cluster BienKieu</text>
+  <text x="1055" y="438" text-anchor="middle" font-size="14">users · roles · permissions</text>
+
+  <!-- 1: tải trang -->
+  <line x1="260" y1="225" x2="468" y2="140" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="250" y="150" font-size="15">① GET trang tĩnh (HTTPS)</text>
+
+  <!-- 2: API -->
+  <line x1="200" y1="332" x2="468" y2="400" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="40" y="385" font-size="15">② Gọi API (HTTPS, JSON)</text>
+  <text x="40" y="420" font-size="15" font-weight="bold" fill="#c62828">Preflight CORS: OPTIONS</text>
+  <text x="40" y="440" font-size="14" fill="#c62828">trước PATCH / PUT / DELETE</text>
+  <text x="40" y="458" font-size="14" fill="#c62828">và request có Authorization</text>
+
+  <!-- 3: response -->
+  <line x1="468" y1="450" x2="140" y2="333" stroke="#333" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#a)"/>
+  <text x="330" y="505" font-size="15">③ Response JSON (kèm header Access-Control-*)</text>
+
+  <!-- 4: Mongo -->
+  <line x1="800" y1="390" x2="938" y2="390" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="812" y="378" font-size="14">④ mongodb+srv</text>
+  <line x1="938" y1="435" x2="802" y2="435" stroke="#333" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#a)"/>
+  <text x="840" y="455" font-size="14">(TLS)</text>
+
+  <text x="600" y="545" text-anchor="middle" font-size="13" fill="#555">Atlas Network Access: 0.0.0.0/0 (Render Free không có IP cố định) · Mật khẩu và JWT_SECRET chỉ nằm trong biến môi trường</text>
+</svg>
