@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: it4409-rbac-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false            # dán chuỗi Atlas ở màn hình Blueprint (không commit)
+      - key: JWT_SECRET
+        generateValue: true    # Render tự sinh chuỗi ngẫu nhiên
+      - key: CORS_ORIGINS
+        value: https://bienkieu.id.vn
+      - key: ACCESS_TOKEN_TTL
+        value: "3600"
