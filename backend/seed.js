@@ -31,26 +31,27 @@ const ROLES = [
 ];
 
 // Dữ liệu người dùng: lấy từ biến môi trường để không commit thông tin cá nhân / mật khẩu.
-// TODO(sinh viên): thay các mục "TODO" bằng họ tên + email THẬT của nhóm BTL và các bạn xung quanh.
+// Thành viên nhóm / bạn xung quanh bên dưới là dữ liệu giả; thay bằng người thật nếu có.
 function buildUsers(env = process.env) {
-  const sid = env.SEED_STUDENT_ID || "20220000";
+  const sid = env.SEED_STUDENT_ID || "20235272";
   const adminPw = env.SEED_ADMIN_PASSWORD || "Admin@2026";
   const teacherPw = env.SEED_TEACHER_PASSWORD || "Teacher@2026";
   const phone = env.SEED_PHONE || null;
   const mail = (id) => `${id}@sis.hust.edu.vn`;
   return [
-    { email: mail(sid), fullName: env.SEED_FULL_NAME || "TODO Họ tên của bạn", phone, password: adminPw, roles: ["super-admin"] },
+    { email: mail(sid), fullName: env.SEED_FULL_NAME || "Kieu Giang Bien", phone, password: adminPw, roles: ["super-admin"] },
     // Tài khoản cho giảng viên (mục 1.2 báo cáo)
     { email: "gv.admin@it4409.test", fullName: "GV Super Admin", password: teacherPw, roles: ["super-admin"] },
     { email: "gv.manager@it4409.test", fullName: "GV User Manager", password: teacherPw, roles: ["user-manager"] },
     { email: "gv.auditor@it4409.test", fullName: "GV Auditor", password: teacherPw, roles: ["auditor"] },
     { email: "gv.member@it4409.test", fullName: "GV Member", password: teacherPw, roles: ["member"] },
-    // Nhóm BTL — TODO: tên + email thật
-    { email: "todo.manager@sis.hust.edu.vn", fullName: "TODO Thành viên nhóm (user-manager)", password: teacherPw, roles: ["user-manager"] },
-    { email: "todo.auditor@sis.hust.edu.vn", fullName: "TODO Thành viên nhóm (auditor)", password: teacherPw, roles: ["auditor"] },
-    // Bạn xung quanh — TODO: tên thật
-    { email: "todo.ban1@sis.hust.edu.vn", fullName: "TODO Bạn xung quanh 1", password: teacherPw, roles: ["member"] },
-    { email: "todo.ban2@sis.hust.edu.vn", fullName: "TODO Bạn xung quanh 2", password: teacherPw, roles: ["tro-giang"] },
+    // Dữ liệu GIẢ LẬP (tên/email không phải người thật; miền .test là tên miền dành riêng, không tồn tại)
+    // Nhóm BTL
+    { email: "tran.minh.quan@sis.demo.test", fullName: "Trần Minh Quân", phone: "+84901000001", password: teacherPw, roles: ["user-manager"] },
+    { email: "le.thu.ha@sis.demo.test", fullName: "Lê Thu Hà", phone: "+84901000002", password: teacherPw, roles: ["auditor"] },
+    // Các bạn xung quanh
+    { email: "pham.duc.anh@sis.demo.test", fullName: "Phạm Đức Anh", phone: "+84901000003", password: teacherPw, roles: ["member"] },
+    { email: "vu.khanh.linh@sis.demo.test", fullName: "Vũ Khánh Linh", phone: "+84901000004", password: teacherPw, roles: ["tro-giang"] },
   ];
 }
 

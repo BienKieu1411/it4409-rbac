@@ -3,6 +3,11 @@
 process.env.JWT_SECRET = "test-secret-" + Math.random();
 process.env.CORS_ORIGINS = "http://127.0.0.1:5500";
 process.env.ACCESS_TOKEN_TTL = "3600";
+// Cố định dữ liệu seed để test không phụ thuộc vào .env thật của bạn
+process.env.SEED_TEACHER_PASSWORD = "Teacher@2026";
+process.env.SEED_ADMIN_PASSWORD = "Admin@2026";
+process.env.SEED_STUDENT_ID = "20220000";
+process.env.SEED_FULL_NAME = "Sinh Viên Test";
 
 const mongoose = require("mongoose");
 const { MongoMemoryServer } = require("mongodb-memory-server");
